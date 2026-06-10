@@ -1,0 +1,289 @@
+:root{
+    --primario:#2C3E50;
+    --secundario:#18BC9C;
+    --acento:#F39C12;
+    --blanco:#ffffff;
+    --gris:#f5f5f5;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, sans-serif;
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+.navbar{
+    background:var(--primario);
+}
+
+.nav-link{
+    color:white !important;
+    transition:0.3s;
+}
+
+.nav-link:hover{
+    color:var(--acento) !important;
+}
+
+/* HERO */
+
+.hero{
+    position:relative;
+    height:100vh;
+    overflow:hidden;
+}
+
+.hero-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.hero h1{
+    color:white;
+    font-size:3rem;
+    font-weight:bold;
+}
+
+.hero p{
+    color:white;
+    font-size:1.2rem;
+    max-width:700px;
+    margin:auto;
+    margin-bottom:20px;
+}
+
+/* SERVICIOS */
+
+.servicio-card{
+    border:none;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+    transition:.4s;
+}
+
+.servicio-card:hover{
+    transform:translateY(-10px);
+}
+
+.servicio-card img{
+    height:250px;
+    object-fit:cover;
+}
+
+.servicio-card i{
+    color:var(--secundario);
+}
+
+/* EQUIPO */
+
+.team-card{
+    border:none;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.team-card:hover{
+    transform:translateY(-8px);
+}
+
+.team-img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+    border:5px solid var(--secundario);
+}
+
+/* CLIENTES */
+
+.cliente-card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    padding:3px;
+    background:linear-gradient(
+        45deg,
+        red,
+        orange,
+        yellow,
+        green,
+        cyan,
+        blue,
+        violet
+    );
+
+    animation:rainbow 5s linear infinite;
+
+    /* Versión estándar */
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    /* Versión WebKit */
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+}
+
+@keyframes rainbow{
+
+    0%{
+        filter:hue-rotate(0deg);
+    }
+
+    100%{
+        filter:hue-rotate(360deg);
+    }
+
+}
+
+.cliente-img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    object-fit:cover;
+    border:4px solid var(--secundario);
+    animation:heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat{
+
+    0%{
+        transform:scale(1);
+    }
+
+    25%{
+        transform:scale(1.1);
+    }
+
+    50%{
+        transform:scale(1);
+    }
+
+    75%{
+        transform:scale(1.15);
+    }
+
+    100%{
+        transform:scale(1);
+    }
+
+}
+
+/* CONTACTO */
+
+.contacto{
+    background:var(--gris);
+}
+
+.contacto-card{
+    border:none;
+    box-shadow:0 5px 20px rgba(0,0,0,.2);
+    transition:.3s;
+}
+
+.contacto-card:hover{
+    transform:scale(1.03);
+}
+
+.contacto-card a{
+    text-decoration:none;
+}
+
+form{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+}
+
+.form-control{
+    padding:12px;
+}
+
+/* FOOTER */
+
+.footer{
+    background:var(--primario);
+    color:white;
+    padding:40px 0;
+}
+
+.sociales i{
+    font-size:2rem;
+    margin:0 10px;
+    transition:.3s;
+    cursor:pointer;
+}
+
+.sociales i:hover{
+    color:var(--acento);
+    transform:scale(1.2);
+}
+
+/* BOTONES */
+
+.btn{
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* TITULOS */
+
+h2{
+    color:var(--primario);
+    font-weight:bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:991px){
+
+    .hero h1{
+        font-size:2.2rem;
+    }
+
+}
+
+@media(max-width:768px){
+
+    .hero{
+        height:80vh;
+    }
+
+    .hero h1{
+        font-size:1.8rem;
+    }
+
+    .team-img{
+        width:120px;
+        height:120px;
+    }
+
+    .cliente-card{
+        margin-bottom:20px;
+    }
+
+}
